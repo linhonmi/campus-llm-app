@@ -114,11 +114,3 @@ export LLM_BACKEND=zhipu     LLM_API_KEY=sk-xxx
 
 `moderate()` 返回字段：`label, confidence, evidence, attempts, degraded`（降级时附 `fallback`），
 其中 `evidence` 保证是原文连续子串；解析失败最多重试 `max_retries` 次后走离线规则降级。
-
-## 6. 提交说明
-
-本任务经教师同意由个人独立提交。GitHub 仓库已按模块拆分为 40 次以上真实提交，包含
-`feature/data-models`、`feature/recommend-coldstart`、`feature/llm-module`、
-`feature/web-perf-ui`、`feature/experiments-reports` 五个功能分支及合并记录。
-代码、实验、测试、报告、图表、答辩 PPT 与 3–5 分钟演示视频均已完成，报告已填写 林宏淼（学号 2025404030624）。
-实验报告、答辩 PPT 与演示视频仅保存在本地 `docs/`，不在 GitHub 仓库中。
