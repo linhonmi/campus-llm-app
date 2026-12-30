@@ -1,0 +1,29 @@
+﻿test_bigram_features_exist (test_project.TestDataAndModels.test_bigram_features_exist) ... ok
+test_evidence_substring_for_all_corpus (test_project.TestDataAndModels.test_evidence_substring_for_all_corpus) ... ok
+test_kmeans_history_monotone_and_no_empty_cluster (test_project.TestDataAndModels.test_kmeans_history_monotone_and_no_empty_cluster) ... ok
+test_logreg_loss_decreases_and_history (test_project.TestDataAndModels.test_logreg_loss_decreases_and_history) ... ok
+test_mf_socialmf_consistency_and_social_shrink (test_project.TestDataAndModels.test_mf_socialmf_consistency_and_social_shrink) ... ok
+test_retry_and_fallback (test_project.TestDataAndModels.test_retry_and_fallback) ... ok
+test_app_closed_loop (test_project.TestRecommendAndApp.test_app_closed_loop) ... D:\python1\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+D:\campus_llm_app综合实验代码包\campus_llm_app\app\main.py:109: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+System.Management.Automation.RemoteException
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  @app.on_event("startup")
+D:\python1\Lib\site-packages\fastapi\applications.py:5067: DeprecationWarning: 
+        on_event is deprecated, use lifespan dependencies instead.
+System.Management.Automation.RemoteException
+        Read more about it in the
+        [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+        
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+ok
+test_hybrid_shape_and_stable_ranking (test_project.TestRecommendAndApp.test_hybrid_shape_and_stable_ranking) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 8 tests in 0.702s
+System.Management.Automation.RemoteException
+OK
