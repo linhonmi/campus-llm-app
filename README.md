@@ -123,4 +123,4 @@ export LLM_BACKEND=zhipu     LLM_API_KEY=sk-xxx
 本任务经教师同意由个人独立提交。GitHub 仓库已按模块拆分为 40 次以上真实提交，包含
 `feature/data-models`、`feature/recommend-coldstart`、`feature/llm-module`、
 `feature/web-perf-ui`、`feature/experiments-reports` 五个功能分支及合并记录。
-代码、实验、测试、报告、图表、答辩 PPT 与 3–5 分钟演示视频均已完成；提交前请据实填写报告封面与分工表中的学号。
+代码、实验、测试、报告、图表、答辩 PPT 与 3–5 分钟演示视频均已完成，报告已填写 林宏淼（学号 2025404030624）。

@@ -177,7 +177,7 @@ def main():
     rect(s, 0.9, 2.35, 0.12, 1.55, ACCENT)
     textbox(s, 1.25, 2.0, 11.3, 0.9, ["面向校园社群的大模型推荐与内容审核平台"], size=34, color=WHITE, bold=True)
     textbox(s, 1.25, 2.95, 11.3, 0.6, ["设计与优化 · 人工智能课程综合项目答辩"], size=21, color=RGBColor(0xC9, 0xD6, 0xE6))
-    textbox(s, 1.25, 4.3, 11.0, 0.45, ["独立完成：linhonmi（学号________）    2026 年 12 月"], size=15, color=WHITE)
+    textbox(s, 1.25, 4.3, 11.0, 0.45, ["独立完成：林宏淼（学号 2025404030624）    2026 年 12 月"], size=15, color=WHITE)
     textbox(s, 1.25, 4.82, 11.0, 0.45, ["GitHub：github.com/linhonmi/campus-llm-app"], size=14, color=RGBColor(0xC9, 0xD6, 0xE6))
     bullets(s, 1.25, 5.75, 10.8, 0.9, [
         ("修复 13 处实现—注释不一致  |  36 组逻辑回归网格 + 40 次 K-Means 运行  |  7 种推荐模型  |  审核证据 100% 可回溯", 13, RGBColor(0xC9, 0xD6, 0xE6)),
@@ -385,7 +385,7 @@ def main():
         ("已完成：13 处缺陷修复、全部必做实验、SocialMF 修正与冷启动改进、审核重试/降级/证据回溯、缓存与批处理、自动化测试与图文报告", 13, DARK),
         ("不足：真实 LLM 待接 API 复测；冷启动样本小、0.04 与 ItemKNN 0.045 仅差一次命中；多样性仍需 MMR 重排", 13, GRAY),
         ("已推送：GitHub 仓库 40+ 次真实提交 + 5 个功能分支（单人提交经教师同意）", 13, GREEN),
-        ("已补：演示视频 4:51（docs/演示视频.mp4）；待补：学号填写；下一步真实模型与 A/B", 12.5, RED),
+        ("已补：GitHub 仓库、演示视频 4:51、姓名学号；下一步真实模型实测与 A/B 选做", 12.5, GREEN),
     ], gap=8)
 
     prs.save(OUT)
