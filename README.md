@@ -92,13 +92,10 @@ tests/test_project.py 8 项回归测试
 reports/baseline/     原基线复跑归档
 reports/              实验结果 JSON/Markdown/CSV 与 figures/
 docs/实验任务书.md     任务书源文件
-docs/实验报告.md       实验报告（Markdown）
-docs/实验报告.docx     实验报告（Word，可转 PDF）
-docs/实验报告.pdf      实验报告（PDF，15 页）
-docs/答辩PPT.pptx      答辩演示文稿（12 页，含关键图表）
-docs/演示视频.mp4      演示视频（4 分 51 秒，1280×720，中文配音 + Web 应用实际录制）
 scripts/build_report_docx.py / build_ppt.py  报告与 PPT 生成脚本
 ```
+
+说明：实验报告（md/docx/pdf）、答辩 PPT 与演示视频仅作为课程提交材料保存在本地 `docs/`，已通过 `.gitignore` 排除，不纳入 GitHub 仓库。
 
 ## 5. 大模型后端切换
 
@@ -124,3 +121,4 @@ export LLM_BACKEND=zhipu     LLM_API_KEY=sk-xxx
 `feature/data-models`、`feature/recommend-coldstart`、`feature/llm-module`、
 `feature/web-perf-ui`、`feature/experiments-reports` 五个功能分支及合并记录。
 代码、实验、测试、报告、图表、答辩 PPT 与 3–5 分钟演示视频均已完成，报告已填写 林宏淼（学号 2025404030624）。
+实验报告、答辩 PPT 与演示视频仅保存在本地 `docs/`，不在 GitHub 仓库中。

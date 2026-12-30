@@ -7,3 +7,9 @@ reports/_*.log
 .pytest_cache/
 ~$*
 *.tmp
+# 课程提交材料仅本地保存，不纳入 Git 仓库
+docs/实验报告.md
+docs/实验报告.docx
+docs/实验报告.pdf
+docs/答辩PPT.pptx
+docs/演示视频.mp4
