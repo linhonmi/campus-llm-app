@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "k": 10,
+    "n_users": 60,
+    "users": [
+      "u0100",
+      "u0159"
+    ],
+    "python": "3.14.8",
+    "numpy": "2.5.3",
+    "note": "本机实测, 单位 ms; 模拟场景为每条 explain 额外 sleep 20ms(10 用户)"
+  },
+  "startup": {
+    "warm_sec": 0.0061,
+    "fit_sec": 0.0024,
+    "score_sec": 0.0002,
+    "rank_sec": 0.0035
+  },
+  "before": {
+    "total": {
+      "mean": 0.4082,
+      "p50": 0.3964,
+      "p95": 0.4813,
+      "max": 0.6131
+    },
+    "stages": {
+      "score_matrix": {
+        "mean": 0.3608,
+        "p50": 0.3568,
+        "p95": 0.4212,
+        "max": 0.4305
+      },
+      "rank_and_filter": {
+        "mean": 0.0196,
+        "p50": 0.0162,
+        "p95": 0.0296,
+        "max": 0.0667
+      },
+      "llm_explain_10_items": {
+        "mean": 0.0279,
+        "p50": 0.0222,
+        "p95": 0.0382,
+        "max": 0.1409
+      }
+    }
+  },
+  "after_cold": {
+    "total": {
+      "mean": 0.1467,
+      "p50": 0.141,
+      "p95": 0.1655,
+      "max": 0.3022
+    },
+    "stages": {
+      "cache_lookup_total": 0.2295,
+      "build_reason_evidence_mock_llm_total": 8.5744
+    }
+  },
+  "after_warm": {
+    "total": {
+      "mean": 0.0006,
+      "p50": 0.0005,
+      "p95": 0.0008,
+      "max": 0.0066
+    }
+  },
+  "batch": {
+    "total_ms_for_60_users": 6.9286,
+    "per_user_ms": 0.1155
+  },
+  "http": {
+    "30_single_requests_ms": 56.6491,
+    "1_batch_request_ms": 14.8564,
+    "single_per_user_ms": 1.8883,
+    "batch_per_user_ms": 0.4952
+  },
+  "simulated_llm_20ms": {
+    "before_p95": 206.5267,
+    "after_cold_p95": 206.6129,
+    "after_warm_p95": 0.0034
+  }
+}

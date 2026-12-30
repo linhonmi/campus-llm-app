@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>校园社群推荐与审核平台</title>
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4c8dff;--ok:#3ecf8e;--warn:#f5a524;--bad:#f2555a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+.badge{font-size:12px;color:var(--dim);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+main{max-width:1080px;margin:0 auto;padding:22px;display:grid;gap:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section h2{font-size:14px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{background:#0f1216;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:9px 11px;font-size:14px;flex:1;min-width:180px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+button:focus,input:focus,select:focus{outline:2px solid var(--acc);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#12161b}
+.card .t{font-weight:600;margin-bottom:4px}
+.card .m{font-size:12px;color:var(--dim)}
+.card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px}
+.card .e{font-size:12px;color:var(--dim);margin:5px 0 0;padding-left:10px}
+.card .ai{font-size:12px;color:#8ea6c8;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid;white-space:nowrap}
+.tag.normal{color:var(--ok);border-color:var(--ok)}
+.tag.ad{color:var(--warn);border-color:var(--warn)}
+.tag.abuse,.tag.privacy{color:var(--bad);border-color:var(--bad)}
+.muted{color:var(--dim);font-size:13px}
+mark{background:#f5a52433;color:#ffd479;border-radius:3px;padding:0 2px}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>校园社群推荐与审核平台</h1>
+  <span class="badge" id="stat" role="status">加载中</span>
+</header>
+<main>
+  <section>
+    <h2>身份</h2>
+    <div class="row">
+      <input id="uid" value="u0100" placeholder="用户编号，如 u0100" aria-label="用户编号"/>
+      <button onclick="login()">进入社群</button>
+      <span class="muted" id="who" role="status"></span>
+    </div>
+    <div class="muted" style="margin-top:8px">演示用户：u0100（活跃，有未读内容）、u0320（冷启动新用户）、u0001（已看完全部 60 条内容）</div>
+  </section>
+
+  <section>
+    <h2>发布内容（先审核，再进推荐池）</h2>
+    <div class="row">
+      <input id="txt" placeholder="说点什么，例如：今晚七点图书馆自习，有人一起吗" aria-label="待发布内容"/>
+      <button onclick="publish()">发布</button>
+    </div>
+    <div id="auditBox" class="muted" style="margin-top:10px" role="status">审核结果会在这里完整展示：标签、置信度、原文证据（高亮）与发布状态。</div>
+  </section>
+
+  <section>
+    <h2>推荐流</h2>
+    <div class="row" style="margin-bottom:12px">
+      <select id="k" aria-label="推荐条数"><option>5</option><option selected>10</option><option>20</option></select>
+      <button onclick="rec()">刷新推荐</button>
+      <button class="ghost" onclick="warmBatch()">批量预热 10 位用户</button>
+      <span class="muted" id="batchInfo" role="status"></span>
+    </div>
+    <div class="cards" id="recs"></div>
+  </section>
+
+  <section>
+    <h2>审核记录</h2>
+    <table><thead><tr><th>内容（证据高亮）</th><th>标签</th><th>置信度</th><th>重试/降级</th><th>状态</th></tr></thead>
+    <tbody id="logs"></tbody></table>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function highlight(text,ev){text=String(text==null?'':text);ev=String(ev==null?'':ev);if(!ev)return esc(text);const i=text.indexOf(ev);if(i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(ev)+'</mark>'+esc(text.slice(i+ev.length));}
+async function api(u,o){const r=await fetch(u,o);if(!r.ok){let d='';try{d=(await r.json()).detail||r.status;}catch(e){d=r.status;}throw new Error(d);}return r.json();}
+async function stats(){try{const s=await api('/api/stats');$('#stat').textContent=`${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · 模型 ${s.recommender} · 缓存命中 ${(s.cache_hit_rate*100).toFixed(1)}% (${s.cache_hits}/${s.cache_hits+s.cache_misses})`;}catch(e){$('#stat').textContent='统计加载失败';}}
+async function login(){const uid=$('#uid').value.trim();try{const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid})});$('#who').textContent='当前：'+r.name;rec();}catch(e){alert(e.message);}}
+async function publish(){const t=$('#txt').value.trim();if(!t)return;try{const r=await api('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,user_id:$('#uid').value.trim()})});const a=r.audit;const mode=a.degraded?` · 降级 ${esc(a.fallback||'offline')}`:'';$('#auditBox').innerHTML=`审核结果 <span class="tag ${esc(a.label)}">${esc(a.label)}</span> 置信度 ${esc(a.confidence)} · 证据「${esc(a.evidence||'（无）')}」 · ${r.published?'<span class="ok">已发布并进入推荐池</span>':'<span class="bad">已拦截</span>'}${mode}<div style="margin-top:6px">原文：${highlight(t,a.evidence)}</div>`;$('#txt').value='';logs();stats();}catch(e){alert(e.message);}}
+async function rec(){const uid=$('#uid').value.trim(),k=$('#k').value;try{const list=await api(`/api/recommend?user_id=${encodeURIComponent(uid)}&k=${k}`);$('#recs').innerHTML=list.length?list.map(x=>{const ev=(x.evidence||[]).map(e=>`<div class="e">· ${esc(e.detail)}</div>`).join('');return `<div class="card"><div class="t">《${esc(x.title)}》</div><div class="m">${esc(x.category)} · 分数 ${esc(x.score)}</div><div class="r">理由：${esc(x.reason)}</div>${ev}<div class="ai">AI 解释：${esc(x.explain)}</div></div>`;}).join(''):'<div class="muted">暂无未读推荐：该用户已看完全部内容，可换 u0100 或冷启动用户 u0320 体验。</div>';stats();}catch(e){$('#recs').innerHTML=`<div class="muted">${esc(e.message)}</div>`;}}
+async function warmBatch(){const ids=[];for(let i=100;i<110;i++)ids.push('u0'+i);try{const r=await api('/api/recommend_batch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_ids:ids,k:Number($('#k').value)})});$('#batchInfo').textContent=`已批量返回 ${r.users} 位用户，缓存 ${r.cache_size} 条，累计命中 ${r.cache_hits} 次`;stats();}catch(e){$('#batchInfo').textContent='批量请求失败：'+e.message;}}
+async function logs(){try{const l=await api('/api/audit?limit=20');$('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td>${highlight(x.text,x.evidence)}</td><td><span class="tag ${esc(x.label)}">${esc(x.label)}</span></td><td>${esc(x.confidence)}</td><td class="muted">${esc(x.attempts||1)} 次${x.degraded?' · 降级':''}</td><td>${x.published?'<span class="ok">已发布</span>':'<span class="bad">已拦截</span>'}</td></tr>`).join('');}catch(e){$('#logs').innerHTML='<tr><td colspan="5" class="muted">审核记录加载失败</td></tr>';}}
+stats();logs();setInterval(stats,15000);
+</script>
+</body>
+</html>
