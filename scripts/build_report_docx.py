@@ -242,7 +242,7 @@ def main():
             i += 1
         text = "".join(para_lines) if len(para_lines) > 1 else para_lines[0]
         p = doc.add_paragraph()
-        if text.startswith("成员：") or text.startswith("日期："):
+        if text.startswith("成员：") or text.startswith("日期：") or text.startswith("源码仓库：") or text.startswith("独立完成："):
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         add_runs(p, text)
     doc.save(OUT)
