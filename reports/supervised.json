@@ -1,0 +1,87 @@
+{
+  "labels": [
+    "abuse",
+    "ad",
+    "normal",
+    "privacy"
+  ],
+  "n_train": 675,
+  "n_test": 225,
+  "features": "char-bag-of-words + char-bigrams",
+  "selection": "logreg 用 CV 选中参数; 其余模型列出全部候选",
+  "results": [
+    {
+      "model": "nb",
+      "accuracy": 0.9111,
+      "macro_f1": 0.8999,
+      "cv_mean": 0.8728,
+      "cv_std": 0.0268,
+      "sec": 0.01
+    },
+    {
+      "model": "logreg",
+      "lr": 2.0,
+      "l2": 0.1,
+      "epochs": 400,
+      "accuracy": 0.9111,
+      "macro_f1": 0.8999,
+      "cv_mean": 0.9097,
+      "cv_std": 0.0289,
+      "sec": 0.58
+    },
+    {
+      "model": "knn",
+      "k": 9,
+      "accuracy": 0.9067,
+      "macro_f1": 0.8951,
+      "cv_mean": 0.887,
+      "cv_std": 0.0193,
+      "sec": 0.49
+    },
+    {
+      "model": "tree",
+      "max_depth": 6,
+      "accuracy": 0.9067,
+      "macro_f1": 0.893,
+      "cv_mean": 0.8851,
+      "cv_std": 0.026,
+      "sec": 1.02
+    },
+    {
+      "model": "tree",
+      "max_depth": 10,
+      "accuracy": 0.9067,
+      "macro_f1": 0.893,
+      "cv_mean": 0.8818,
+      "cv_std": 0.022,
+      "sec": 1.76
+    },
+    {
+      "model": "knn",
+      "k": 5,
+      "accuracy": 0.9022,
+      "macro_f1": 0.8903,
+      "cv_mean": 0.887,
+      "cv_std": 0.0193,
+      "sec": 0.48
+    },
+    {
+      "model": "knn",
+      "k": 3,
+      "accuracy": 0.8978,
+      "macro_f1": 0.8826,
+      "cv_mean": 0.8725,
+      "cv_std": 0.0199,
+      "sec": 0.48
+    },
+    {
+      "model": "tree",
+      "max_depth": 3,
+      "accuracy": 0.7156,
+      "macro_f1": 0.689,
+      "cv_mean": 0.6398,
+      "cv_std": 0.1038,
+      "sec": 0.3
+    }
+  ]
+}

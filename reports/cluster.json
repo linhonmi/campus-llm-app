@@ -1,0 +1,113 @@
+{
+  "grid": [
+    {
+      "k": 2,
+      "silhouette": 0.1433,
+      "inertia": 205.12
+    },
+    {
+      "k": 3,
+      "silhouette": 0.1158,
+      "inertia": 194.64
+    },
+    {
+      "k": 4,
+      "silhouette": 0.0005,
+      "inertia": 187.92
+    },
+    {
+      "k": 5,
+      "silhouette": 0.0177,
+      "inertia": 183.37
+    },
+    {
+      "k": 6,
+      "silhouette": 0.0819,
+      "inertia": 182.15
+    },
+    {
+      "k": 7,
+      "silhouette": 0.0751,
+      "inertia": 178.93
+    },
+    {
+      "k": 8,
+      "silhouette": 0.0223,
+      "inertia": 175.54
+    },
+    {
+      "k": 10,
+      "silhouette": 0.06,
+      "inertia": 171.89
+    }
+  ],
+  "best_k": 3,
+  "best_silhouette": 0.1158,
+  "silhouette_best_k": 2,
+  "best_silhouette_by_metric": 0.1433,
+  "selection_rule": "每个 k 取 inertia 最小的一次运行作为代表(多随机初始化取最优); 在代表轮廓系数不低于最优值 80% 的候选中, 再取 group_id 外部 ARI 最高者",
+  "selected_ari_group": 0.5806,
+  "selected_sizes": [
+    86,
+    82,
+    152
+  ],
+  "representation_comparison": [
+    {
+      "representation": "l2_normalized",
+      "k": 2,
+      "silhouette": 0.1433,
+      "inertia": 205.12,
+      "ari_group": 0.4481
+    },
+    {
+      "representation": "l2_normalized",
+      "k": 3,
+      "silhouette": 0.1158,
+      "inertia": 194.64,
+      "ari_group": 0.5806
+    },
+    {
+      "representation": "l2_normalized",
+      "k": 4,
+      "silhouette": 0.0079,
+      "inertia": 187.87,
+      "ari_group": 0.5695
+    },
+    {
+      "representation": "l2_normalized",
+      "k": 5,
+      "silhouette": 0.019,
+      "inertia": 183.74,
+      "ari_group": 0.4905
+    },
+    {
+      "representation": "raw_binary",
+      "k": 2,
+      "silhouette": 0.2633,
+      "inertia": 3009.81,
+      "ari_group": 0.0272
+    },
+    {
+      "representation": "raw_binary",
+      "k": 3,
+      "silhouette": 0.2118,
+      "inertia": 2574.45,
+      "ari_group": 0.08
+    },
+    {
+      "representation": "raw_binary",
+      "k": 4,
+      "silhouette": 0.2039,
+      "inertia": 2295.84,
+      "ari_group": 0.0876
+    },
+    {
+      "representation": "raw_binary",
+      "k": 5,
+      "silhouette": 0.213,
+      "inertia": 2136.5,
+      "ari_group": 0.1163
+    }
+  ]
+}
