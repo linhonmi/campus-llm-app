@@ -1,0 +1,73 @@
+{
+  "users": 320,
+  "items": 60,
+  "interactions": 5290,
+  "social_edges": 971,
+  "texts": 900,
+  "context_rows": 5290,
+  "dept_counts": {
+    "计算机学院": 96,
+    "外国语学院": 67,
+    "经管学院": 74,
+    "艺术学院": 83
+  },
+  "device_counts": {
+    "ios": 97,
+    "web": 126,
+    "android": 97
+  },
+  "item_category_counts": {
+    "课程资料": 12,
+    "社团活动": 12,
+    "二手交易": 12,
+    "失物招领": 12,
+    "讲座信息": 12
+  },
+  "interaction_noise": 264,
+  "interaction_noise_ratio": 0.0499,
+  "user_degree_min": 1,
+  "user_degree_mean": 6.069,
+  "user_degree_max": 15,
+  "user_degree_zero": 0,
+  "interactions_per_user": {
+    "min": 0,
+    "median": 11.0,
+    "mean": 16.53,
+    "max": 60
+  },
+  "cold_users_full_data_lt3": 10,
+  "users_full_60": 10,
+  "text_label_counts": {
+    "privacy": 140,
+    "abuse": 170,
+    "ad": 190,
+    "normal": 400
+  },
+  "label_source_counts": {
+    "groupA": 824,
+    "groupB": 76
+  },
+  "groupB_ratio": 0.0844,
+  "text_length": {
+    "min": 10,
+    "max": 32,
+    "mean": 15.73
+  },
+  "unigram_vocab": 153,
+  "bigram_feature_dim": 453,
+  "context_columns": [
+    "user_id",
+    "item_id",
+    "hour",
+    "device",
+    "is_evening",
+    "is_weekend"
+  ],
+  "context_evening": 1333,
+  "context_weekend": 1481,
+  "context_device_counts": {
+    "ios": 1799,
+    "android": 1445,
+    "web": 2046
+  }
+}
