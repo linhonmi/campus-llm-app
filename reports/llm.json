@@ -1,0 +1,80 @@
+{
+  "backend": "mock",
+  "model": "rule-based-mock",
+  "accuracy": 0.825,
+  "macro_f1": 0.8091,
+  "evidence_in_text": "96/96",
+  "evidence_in_text_baseline_format": "96/200",
+  "evidence_valid_rate": 1.0,
+  "evidence_valid": 96,
+  "alerts": 96,
+  "n_eval": 200,
+  "sec": 0.0,
+  "stats": {
+    "calls": 200,
+    "retry_count": 0,
+    "fallback_count": 0,
+    "network_fallback_count": 0
+  },
+  "per_label": {
+    "abuse": {
+      "support": 37,
+      "recall": 0.7568,
+      "pred_count": 42
+    },
+    "ad": {
+      "support": 44,
+      "recall": 0.7273,
+      "pred_count": 35
+    },
+    "normal": {
+      "support": 93,
+      "recall": 0.9247,
+      "pred_count": 104
+    },
+    "privacy": {
+      "support": 26,
+      "recall": 0.7308,
+      "pred_count": 19
+    }
+  },
+  "full_900": {
+    "accuracy": 0.8,
+    "macro_f1": 0.7821,
+    "n": 900,
+    "alerts": 422,
+    "evidence_valid": 422,
+    "evidence_alerts": 422,
+    "evidence_alert_rate": 1.0,
+    "normal_empty_evidence": 478,
+    "per_label": {
+      "abuse": {
+        "support": 170,
+        "recall": 0.6882,
+        "pred_count": 179
+      },
+      "ad": {
+        "support": 190,
+        "recall": 0.6842,
+        "pred_count": 143
+      },
+      "normal": {
+        "support": 400,
+        "recall": 0.935,
+        "pred_count": 478
+      },
+      "privacy": {
+        "support": 140,
+        "recall": 0.7071,
+        "pred_count": 100
+      }
+    },
+    "sec": 0.01,
+    "stats": {
+      "calls": 900,
+      "retry_count": 0,
+      "fallback_count": 0,
+      "network_fallback_count": 0
+    }
+  }
+}

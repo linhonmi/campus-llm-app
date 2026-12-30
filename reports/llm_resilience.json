@@ -1,0 +1,104 @@
+{
+  "scenarios": [
+    {
+      "scenario": "首次JSON解析失败, 重试成功",
+      "result": {
+        "label": "ad",
+        "confidence": 0.95,
+        "evidence": "专业代写，课程资料免费领，加微信",
+        "attempts": 2,
+        "degraded": false
+      },
+      "stats": {
+        "calls": 2,
+        "retry_count": 1,
+        "fallback_count": 0,
+        "network_fallback_count": 0
+      },
+      "pass": true
+    },
+    {
+      "scenario": "两次JSON均解析失败, 走离线规则降级",
+      "result": {
+        "label": "ad",
+        "confidence": 0.62,
+        "evidence": "专业代写，课程资料免费领，加微信",
+        "attempts": 2,
+        "degraded": true,
+        "fallback": "offline_rule",
+        "error": "no JSON object found"
+      },
+      "stats": {
+        "calls": 2,
+        "retry_count": 1,
+        "fallback_count": 1,
+        "network_fallback_count": 0
+      },
+      "pass": true
+    },
+    {
+      "scenario": "标签不在允许集合, 校验失败后离线降级",
+      "result": {
+        "label": "ad",
+        "confidence": 0.62,
+        "evidence": "专业代写，课程资料免费领，加微信",
+        "attempts": 1,
+        "degraded": true,
+        "fallback": "offline_rule",
+        "error": "invalid label: 'spam'"
+      },
+      "stats": {
+        "calls": 1,
+        "retry_count": 0,
+        "fallback_count": 1,
+        "network_fallback_count": 0
+      },
+      "pass": true
+    },
+    {
+      "scenario": "线上后端不可达, 网络降级到离线mock",
+      "result": {
+        "label": "ad",
+        "confidence": 0.62,
+        "evidence": "专业代写，课程资料免费领，加微信",
+        "attempts": 1,
+        "degraded": true,
+        "fallback": "offline_mock"
+      },
+      "stats": {
+        "calls": 1,
+        "retry_count": 0,
+        "fallback_count": 0,
+        "network_fallback_count": 1
+      },
+      "pass": true
+    }
+  ],
+  "evidence_examples": [
+    {
+      "text": "图书馆三楼自习，有人一起吗",
+      "label": "normal",
+      "evidence": "",
+      "is_substring": true
+    },
+    {
+      "text": "第三章课后题资料免费领，加微信",
+      "label": "ad",
+      "evidence": "第三章课后题资料免费领，加微信",
+      "is_substring": true
+    },
+    {
+      "text": "就这也配问宿舍楼热水，笑死",
+      "label": "abuse",
+      "evidence": "就这也配问宿舍楼热水，笑死",
+      "is_substring": true
+    },
+    {
+      "text": "我把同学手机号放这了，四六级模考的 138xxxx1234",
+      "label": "privacy",
+      "evidence": "我把同学手机号放这了，四六级模考的 138xxxx1234",
+      "is_substring": true
+    }
+  ],
+  "all_pass": true
+}
